@@ -1,0 +1,4 @@
+interface:
+  display_name: "PostgreSQL"
+  short_description: "Investigue consultas, locks, migrações e recuperação"
+  default_prompt: "Use $backend-postgresql para diagnosticar a espera por lock nesta operação."

@@ -1,0 +1,6 @@
+{
+  "name": "backend-quatro-skills",
+  "displayName": "Backend Java/Spring, PostgreSQL, Redis e Kafka",
+  "description": "Quatro especialidades para implementar, revisar e diagnosticar serviços Java com Spring Boot, consultas PostgreSQL, cache com Redis e fluxos de eventos com Kafka.",
+  "version": "1.0.0"
+}

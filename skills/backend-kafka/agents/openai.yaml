@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apache Kafka"
+  short_description: "Projete eventos, consumidores e replay recuperável"
+  default_prompt: "Use $backend-kafka para diagnosticar o atraso e estimar o tempo de recuperação."

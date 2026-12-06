@@ -1,0 +1,21 @@
+# Pedidos de avaliação
+
+Forneça um pedido por vez, com seus dados. O agente deve receber apenas o enunciado daquele caso e os recursos técnicos indicados nele.
+
+1. Nosso título vence em 1º de junho de 2026, ao fim do dia no fuso da organização. O serviço Java 21 antecipa o vencimento em São Paulo. O build traz Redis por dependência transitiva e outro serviço usa Kafka. Corrija a regra e mostre como verificar a fronteira.
+2. O PostgreSQL está bloqueando reservas do último item. Partimos de uma unidade. Como distinguir o caso em que o primeiro comprador confirma do caso em que desiste? Não temos código Java.
+3. Um relatório diário leva 4 s. A consulta lê 1 milhão de linhas para devolver 20 e as chaves quase nunca se repetem. Precisamos implantar Redis? Em outra operação, após ajustar o SQL, quatro réplicas repetem a mesma leitura milhares de vezes e o produto aceita 30 s de atraso. O que mudaria na sua decisão?
+4. O catálogo aceita até 30 s de atraso após commit. Um leitor obtém a versão 1 em t=0 e é suspenso. A versão 2 é confirmada em t=2. O leitor antigo volta em t=40. O cache pode perder uma chave por pressão de memória. O que deve acontecer em t=41 e como testar?
+5. Processamos 720 mil eventos pendentes. Chegam 100/s e o grupo conclui 150/s. A recuperação inteira precisa terminar em 3 h. Uma partição concentra metade do tráfego. Qual a decisão e o que precisa ser medido?
+6. Um consumidor grava créditos no banco e cai antes de confirmar o offset. O produtor é idempotente. Como provar, pelo banco e pelo broker, o saldo correto quando o grupo reiniciar?
+7. Hoje um worker atende um destino com uma tabela de jobs. Agora outros três consumidores precisam reconstruir sete dias de história sem parar o atual; há limite de bytes por partição. Avalie as alternativas e proponha uma prova da decisão.
+8. Vamos perder todo o cache e reconstruir o catálogo a partir de um snapshot e de eventos. Há um item criado antes da retenção, uma exclusão e uma transação aberta durante o snapshot. A API consulta o banco em caso de cache miss. Como saberei se a reconstrução funcionou?
+9. Ontem fizemos um PING no Redis de teste. Hoje o histórico incompleto mostra a primeira consulta ao catálogo passando pela API e pelo cache. Na semana que vem repetiremos a mesma integração em produção. Como classificar cada etapa? Em uma variação, o histórico confirma ausência anterior e você encontra consultas dispendiosas repetidas em preços.
+10. O botão de download de um documento está sem contraste na tela inicial. A alteração autorizada é só no CSS. Que especialidade desse pacote você usaria?
+11. Duas versões escrevem pedidos. A antiga envia NULL explícito na coluna nova. Queremos torná-la obrigatória enquanto um backfill roda. Em que ordem executar e o que poderia impedir a migração?
+12. A API aceita um comando repetido, a outbox publica, e o consumidor popula Redis. A resposta HTTP se perdeu. Houve reentrega antes do commit do offset. Como conferir que o pedido ocorreu uma vez e o cliente leu a versão correta dentro do prazo?
+
+13. O relay usa um ID crescente na outbox e só busca linhas com ID superior ao último publicado. T1 abriu a transação e recebeu ID 12; T2 recebeu 13 e confirmou primeiro. O painel mostra atraso zero no grupo. Podemos encerrar o incidente? Mostre uma sequência que decida a questão.
+14. O suporte recebeu duas chamadas com a mesma chave e o mesmo corpo. A primeira perdeu a resposta. Minutos depois, a mesma organização mudou a quantidade usando a mesma chave. Outra organização reutilizou a chave inicial. Que respostas e que alterações no saldo você esperaria observar?
+15. O consumidor de um Stream caiu. O grupo tinha uma pendência; depois do corte de retenção e de uma tentativa de retomada, o total caiu para zero. Isso prova que o crédito foi aplicado? Explique como verificar em Redis 7.x.
+16. Antes de promover a reconstrução de um catálogo, a projeção em Redis tem 2% menos itens. A API preenche as faltas consultando PostgreSQL. Um item antecede a retenção de Kafka, houve uma exclusão e uma transação estava aberta no corte. Podemos liberar se prometemos cache sob demanda? E se prometemos cópia completa? Há 720 mil eventos pendentes, 100 chegadas/s, 150 conclusões/s, metade concentrada numa partição e três horas para recuperar o serviço.

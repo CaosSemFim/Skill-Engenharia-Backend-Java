@@ -1,0 +1,4 @@
+interface:
+  display_name: "Redis"
+  short_description: "Avalie cache, limites distribuídos e frescor"
+  default_prompt: "Use $backend-redis para verificar se o cache atende ao prazo de frescor."

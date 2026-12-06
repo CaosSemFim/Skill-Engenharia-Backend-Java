@@ -1,0 +1,4 @@
+interface:
+  display_name: "Backend Java e Spring"
+  short_description: "Implemente e diagnostique serviços Java com Spring"
+  default_prompt: "Use $backend-java-spring para rastrear a transação e corrigir a duplicação de um pedido."
